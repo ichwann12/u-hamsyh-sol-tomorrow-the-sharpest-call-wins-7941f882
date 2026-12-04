@@ -21,13 +21,19 @@ ENTRY = (
 
 
 def main():
+    # The house gate: entry.txt must be UTF-8 text of 1 to 300
+    # characters, not only white space. Refuse to write a text that
+    # would fail it, so a bad call is caught here, not on the server.
+    text = ENTRY.strip()
+    if not text or len(text) > 300:
+        raise SystemExit("entry text fails the 1-300 character gate")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if not out_dir:
         raise SystemExit("MAKEFUN_OUTPUT_DIR is not set")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+        f.write(text)
 
 
 if __name__ == "__main__":
